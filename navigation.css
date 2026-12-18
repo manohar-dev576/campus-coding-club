@@ -1,0 +1,56 @@
+/* Shared navigation: same links and order on every page. */
+.site-nav {
+    background: #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 10px 8px;
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.site-nav a {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: #1e3a8a;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-nav a[aria-current="page"] {
+    background: #1e3a8a;
+    color: #ffffff;
+}
+
+.site-nav a:hover:not([aria-current="page"]) {
+    background: #dbeafe;
+}
+
+.site-nav a:focus-visible {
+    outline: 3px solid #0f172a;
+    outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+    .site-nav ul {
+        gap: 10px;
+    }
+
+    .site-nav a {
+        padding-inline: 10px;
+        font-size: 0.95rem;
+    }
+}
