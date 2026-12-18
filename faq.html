@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs | Campus Coding Club</title>
+    <link rel="stylesheet" href="faq.css">
+    <script src="faq.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="club-name" href="index.html">Campus Coding Club</a>
+            <h1>Frequently Asked Questions</h1>
+            <p>Learn. Code. Collaborate.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="faq-section" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Your questions, answered</h2>
+            <div class="faq-search">
+                <label for="faqSearch">Search FAQs</label>
+                <input type="search" id="faqSearch"
+                       placeholder="Search questions or answers..."
+                       aria-controls="faqList">
+            </div>
+
+            <div id="faqList">
+                <details class="faq-item">
+                    <summary>What activities does the club offer?</summary>
+                    <p>Our club offers coding workshops, hackathons, competitions and web development projects.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What can I learn?</summary>
+                    <p>Learn HTML and JavaScript through coding workshops and creative projects.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Who is the club for?</summary>
+                    <p>The club is a community of students who enjoy coding, technology and building creative projects together.</p>
+                </details>
+            </div>
+            <p id="noResults" role="status" hidden>No matching questions</p>
+        </section>
+
+        <section class="join-section" aria-labelledby="join-heading">
+            <h2 id="join-heading">How to Join</h2>
+            <p>Interested in joining? Ask the club team about becoming a member and participating in its activities.</p>
+            <a class="home-link" href="index.html">Back to Home</a>
+        </section>
+    </main>
+    <footer>Campus Coding Club</footer>
+</body>
+</html>
