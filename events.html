@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Coding Club Events</title>
+    <link rel="stylesheet" href="events.css">
+    <script src="events.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Campus Coding Club Events</h1>
+        <p>Explore our coding events</p>
+    </header>
+
+    <main>
+        <div class="filters">
+            <button id="allBtn" class="active" aria-pressed="true">All</button>
+            <button id="upcomingBtn" aria-pressed="false">Upcoming</button>
+        </div>
+
+        <section class="events">
+            <article class="event-card" data-date="2026-12-10">
+                <h2>HTML Workshop</h2>
+                <p>Date: December 10, 2026</p>
+                <p>Learn HTML basics.</p>
+                <span class="event-status"></span>
+            </article>
+
+            <article class="event-card" data-date="2026-12-22">
+                <h2>JavaScript Workshop</h2>
+                <p>Date: December 22, 2026</p>
+                <p>Learn JavaScript programming.</p>
+                <span class="event-status"></span>
+            </article>
+
+            <article class="event-card" data-date="2026-12-28">
+                <h2>Campus Hackathon</h2>
+                <p>Date: December 28, 2026</p>
+                <p>Build creative coding projects.</p>
+                <span class="event-status"></span>
+            </article>
+        </section>
+
+        <p id="emptyState" role="status" hidden>No upcoming events</p>
+
+        <a class="back" href="index.html">Back to Home</a>
+    </main>
+
+</body>
+</html>
