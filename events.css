@@ -109,3 +109,12 @@ a:focus-visible {
         font-size: 25px;
     }
 }
+
+#emptyState {
+    text-align: center;
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    color: #475569;
+}
+

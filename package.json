@@ -1,0 +1,12 @@
+{
+  "name": "campus-coding-club-events",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test events.unit.test.cjs",
+    "test:browser": "node events.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.51.0"
+  }
+}

@@ -21,27 +21,29 @@
         </div>
 
         <section class="events">
-            <article class="event-card" data-status="past">
+            <article class="event-card" data-date="2026-12-10">
                 <h2>HTML Workshop</h2>
                 <p>Date: December 10, 2026</p>
                 <p>Learn HTML basics.</p>
-                <span class="past">Past</span>
+                <span class="event-status"></span>
             </article>
 
-            <article class="event-card" data-status="upcoming">
+            <article class="event-card" data-date="2026-12-22">
                 <h2>JavaScript Workshop</h2>
                 <p>Date: December 22, 2026</p>
                 <p>Learn JavaScript programming.</p>
-                <span class="upcoming">Upcoming</span>
+                <span class="event-status"></span>
             </article>
 
-            <article class="event-card" data-status="upcoming">
+            <article class="event-card" data-date="2026-12-28">
                 <h2>Campus Hackathon</h2>
                 <p>Date: December 28, 2026</p>
                 <p>Build creative coding projects.</p>
-                <span class="upcoming">Upcoming</span>
+                <span class="event-status"></span>
             </article>
         </section>
+
+        <p id="emptyState" role="status" hidden>No upcoming events</p>
 
         <a class="back" href="index.html">Back to Home</a>
     </main>
