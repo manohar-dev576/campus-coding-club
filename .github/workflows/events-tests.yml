@@ -2,7 +2,9 @@ name: Events filter checks
 
 on:
   push:
-    branches: [homework/events-page]
+    branches: [homework/events-page, feature/events-search]
+  pull_request:
+    branches: [homework/events-page, main]
 
 permissions:
   contents: read
@@ -22,6 +24,8 @@ jobs:
       - run: npm run test:browser
       - uses: actions/upload-artifact@v4
         with:
-          name: events-empty-state-375px
-          path: events-empty-state.png
+          name: events-screenshots-375px
+          path: |
+            events-empty-state.png
+            events-search-375px.png
           if-no-files-found: error

@@ -15,6 +15,11 @@
     </header>
 
     <main>
+        <div class="event-search">
+            <label for="eventSearch">Search events</label>
+            <input id="eventSearch" type="search" placeholder="Search by title or description">
+        </div>
+
         <div class="filters">
             <button id="allBtn" class="active" aria-pressed="true">All</button>
             <button id="upcomingBtn" aria-pressed="false">Upcoming</button>
@@ -24,21 +29,21 @@
             <article class="event-card" data-date="2026-12-10">
                 <h2>HTML Workshop</h2>
                 <p>Date: December 10, 2026</p>
-                <p>Learn HTML basics.</p>
+                <p class="event-description">Learn HTML basics.</p>
                 <span class="event-status"></span>
             </article>
 
             <article class="event-card" data-date="2026-12-22">
                 <h2>JavaScript Workshop</h2>
                 <p>Date: December 22, 2026</p>
-                <p>Learn JavaScript programming.</p>
+                <p class="event-description">Learn JavaScript programming.</p>
                 <span class="event-status"></span>
             </article>
 
             <article class="event-card" data-date="2026-12-28">
                 <h2>Campus Hackathon</h2>
                 <p>Date: December 28, 2026</p>
-                <p>Build creative coding projects.</p>
+                <p class="event-description">Build creative coding projects.</p>
                 <span class="event-status"></span>
             </article>
         </section>
