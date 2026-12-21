@@ -22,6 +22,25 @@ main {
     padding: 20px;
 }
 
+.event-search {
+    max-width: 480px;
+    margin: 0 auto 20px;
+}
+
+.event-search label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.event-search input {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+}
+
 .filters {
     display: flex;
     justify-content: center;
@@ -88,6 +107,7 @@ h2 {
     border-radius: 8px;
 }
 
+input:focus-visible,
 button:focus-visible,
 a:focus-visible {
     outline: 3px solid #1e293b;
