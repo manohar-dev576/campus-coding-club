@@ -1,0 +1,83 @@
+{
+  "checks": [
+    {
+      "name": "3 FAQs initially visible",
+      "passed": true
+    },
+    {
+      "name": "FAQ 1 opens",
+      "passed": true
+    },
+    {
+      "name": "FAQ 1 closes",
+      "passed": true
+    },
+    {
+      "name": "FAQ 2 opens",
+      "passed": true
+    },
+    {
+      "name": "FAQ 2 closes",
+      "passed": true
+    },
+    {
+      "name": "FAQ 3 opens",
+      "passed": true
+    },
+    {
+      "name": "FAQ 3 closes",
+      "passed": true
+    },
+    {
+      "name": "Answer-only match",
+      "passed": true
+    },
+    {
+      "name": "How to Join stays visible while filtered",
+      "passed": true
+    },
+    {
+      "name": "Filtered FAQ opens",
+      "passed": true
+    },
+    {
+      "name": "Filtered FAQ closes",
+      "passed": true
+    },
+    {
+      "name": "Case insensitive search",
+      "passed": true
+    },
+    {
+      "name": "Question match",
+      "passed": true
+    },
+    {
+      "name": "Zero results message",
+      "passed": true
+    },
+    {
+      "name": "How to Join visible at zero results",
+      "passed": true
+    },
+    {
+      "name": "Clear restores all FAQs",
+      "passed": true
+    },
+    {
+      "name": "375px viewport",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Filtered state fits phone width",
+      "passed": true
+    }
+  ],
+  "width": 375,
+  "height": 812,
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.15.2 Chrome/83.0.4103.122 Safari/537.36"
+}
