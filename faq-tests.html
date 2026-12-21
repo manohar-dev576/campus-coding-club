@@ -79,6 +79,14 @@
         check("All categories",
             () => faqMatches(memberText, "membership", "", "all"), true);
 
+        check("Zero count", () => formatCount(0), "0 questions shown");
+        check("Question-only match",
+            () => faqMatches(memberText, "membership", "who is", "all"), true);
+        check("Uppercase keyword with matching category",
+            () => faqMatches(creativeText, "activities", "CREATIVE", "activities"), true);
+        check("Right keyword, wrong category",
+            () => faqMatches(creativeText, "activities", "creative", "membership"), false);
+
         total.textContent = passed + " / " + count + " passed";
         total.className = passed === count ? "pass" : "fail";
     </script>

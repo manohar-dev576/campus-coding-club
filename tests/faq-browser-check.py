@@ -20,18 +20,18 @@ with sync_playwright() as p:
     try:
         test.write_text(original.replace('() => formatCount(1), "1 question shown"', '() => formatCount(1), "1 questions shown"'), encoding="utf-8")
         page.goto(test.as_uri())
-        expect(page.locator("#total")).to_have_text("7 / 8 passed")
+        expect(page.locator("#total")).to_have_text("11 / 12 passed")
         expect(page.locator("li strong.fail")).to_have_count(1)
         expect(page.locator("li").nth(1)).to_contain_text("Expected: \"1 questions shown\"")
         page.screenshot(path=out/"faq-tests-AI-FAIL.png", full_page=True)
-        print("Intentional failure: 7 / 8 passed (singular count FAIL)")
+        print("Intentional failure: 11 / 12 passed (singular count FAIL)")
     finally:
         test.write_text(original, encoding="utf-8")
     page.goto((root / "faq-tests.html").as_uri())
-    expect(page.locator("#total")).to_have_text("8 / 8 passed")
-    expect(page.locator("li strong.pass")).to_have_count(8)
+    expect(page.locator("#total")).to_have_text("12 / 12 passed")
+    expect(page.locator("li strong.pass")).to_have_count(12)
     page.screenshot(path=out/"faq-tests-AI-PASS.png", full_page=True)
-    print("Corrected: 8 / 8 passed")
+    print("Corrected: 12 / 12 passed")
     page = browser.new_page(viewport={"width": 375, "height": 812}, device_scale_factor=1)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
