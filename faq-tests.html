@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FAQ Logic Tests</title>
+    <style>
+        body { font: 16px/1.5 Arial, sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 24px 16px; }
+        main { max-width: 760px; margin: auto; background: white; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; }
+        h1 { color: #1e3a8a; margin-top: 0; }
+        ol { padding-left: 24px; }
+        li { padding: 10px 0; border-bottom: 1px solid #e2e8f0; overflow-wrap: anywhere; }
+        .pass { color: #166534; }
+        .fail { color: #b91c1c; }
+        small { display: block; }
+        #total { font-weight: bold; font-size: 1.25rem; margin-bottom: 0; }
+    </style>
+    <script src="faq-logic.js"></script>
+</head>
+<body>
+    <main>
+        <h1>FAQ Logic Tests</h1>
+        <ol id="results"></ol>
+        <p id="total" role="status"></p>
+    </main>
+    <script>
+        const results = document.getElementById("results");
+        const total = document.getElementById("total");
+        let passed = 0;
+        let count = 0;
+
+        function check(name, run, expected) {
+            count++;
+            const row = document.createElement("li");
+            let actual;
+            let error;
+            let didPass = false;
+
+            try {
+                actual = run();
+                didPass = actual === expected;
+            } catch (caughtError) {
+                error = caughtError;
+            }
+
+            if (didPass) passed++;
+
+            const status = document.createElement("strong");
+            status.textContent = didPass ? "PASS" : "FAIL";
+            status.className = didPass ? "pass" : "fail";
+            row.append(status, " — " + name);
+
+            if (!didPass) {
+                const details = document.createElement("small");
+                details.textContent = "Expected: " + JSON.stringify(expected) +
+                    " | Actual: " + (error ? error.message : JSON.stringify(actual));
+                row.append(details);
+            }
+
+            results.append(row);
+        }
+
+        const learningText = "What can I learn? Learn HTML and JavaScript";
+        const creativeText = "Join creative projects";
+        const memberText = "Who is the club for? Students";
+
+        check("Plural count", () => formatCount(3), "3 questions shown");
+        check("Singular count", () => formatCount(1), "1 question shown");
+        check("Answer-only match (case and spaces)",
+            () => faqMatches(learningText, "activities", "  JAVASCRIPT  ", "all"), true);
+        check("Spaces-only search",
+            () => faqMatches(learningText, "activities", "   ", "all"), true);
+        check("Wrong category",
+            () => faqMatches(memberText, "membership", "", "activities"), false);
+        check("Keyword and category combined",
+            () => faqMatches(creativeText, "activities", "creative", "activities"), true);
+        check("No keyword match",
+            () => faqMatches(learningText, "activities", "xyz123", "all"), false);
+        check("All categories",
+            () => faqMatches(memberText, "membership", "", "all"), true);
+
+        total.textContent = passed + " / " + count + " passed";
+        total.className = passed === count ? "pass" : "fail";
+    </script>
+</body>
+</html>
