@@ -25,11 +25,19 @@ function filterFAQs() {
     noResults.hidden = matchCount !== 0;
 }
 
-// Filter immediately as the user types or clears the field.
-searchInput.addEventListener("input", filterFAQs);
-clearSearch.addEventListener("click", function () {
+function resetSearch() {
     searchInput.value = "";
     filterFAQs();
     searchInput.focus();
+}
+
+// Both clearing actions reuse the same reset function.
+searchInput.addEventListener("input", filterFAQs);
+clearSearch.addEventListener("click", resetSearch);
+searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        event.preventDefault();
+        resetSearch();
+    }
 });
 filterFAQs();
