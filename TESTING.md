@@ -139,12 +139,14 @@ shared URL at a 375 × 812 viewport. The CI artifact contains the screenshot for
 The workflow uploads the screenshot with the existing screenshots and runs on pushes
 to the URL-state branch and PRs targeting `feature/events-search`.
 
-Update this section after running the tests yourself:
+## Manohar’s local verification — 21 December 2026
 
-- Local unit tests: PENDING — record actual passed/failed count.
-- Local Chromium checks: PENDING — record actual passed/failed count.
-- Shared-link screenshot: PENDING — confirm your generated file and inspect it.
-- Final commit CI: PENDING — verify a green run for the final commit and share its link.
+Manohar fast-forwarded his Windows checkout to `d261386`, installed Chromium and personally ran both test commands in PowerShell. The supplied terminal output confirms:
+
+- Local unit tests: PASS — 11 passed, 0 failed.
+- Local Chromium checks: PASS — 13 passed, 0 failed, including the shared-link, refresh, clean URL, fallback, history and 375px overflow checks.
+- Shared-link screenshot: generated locally at 375 × 812 pixels by the browser tests and committed and pushed personally in `5c0b3a6`. [Screenshot](events-url-state-375px.png).
+- CI: [Green push run for `5c0b3a6`](https://github.com/manohar-dev576/campus-coding-club/actions/runs/50784409699). The [PR #7 checks](https://github.com/manohar-dev576/campus-coding-club/pull/7/checks) show the CI status for the current head, including this documentation-only update.
 
 ## How URL state works
 
@@ -153,4 +155,4 @@ Only `upcoming` is recognized as a non-default filter; any other value falls bac
 After every search or filter change, the URL is updated with `history.replaceState`, which does not add a history entry.
 An empty or spaces-only search removes `q`, and All removes `filter`, so shared links stay clean.
 
-AI assistance: ChatGPT prepared and tested the URL-state code, tests and CI changes in scratch, and was asked by Manohar to create the branch, commit, push, and open the PR using the GitHub connector. These are AI-performed submission steps, not Manohar's independent Git demonstration. The reviewer has requested that Manohar demonstrate the Git workflow and local verification himself; that independent demonstration remains pending.
+AI assistance: ChatGPT prepared and tested the URL-state code, tests and CI changes in scratch, and was asked by Manohar to create the branch, commit, push, and open the PR using the GitHub connector. These are AI-performed submission steps, not Manohar's independent Git demonstration. Manohar subsequently performed the local checkout, installation, unit and Chromium tests, and personally committed and pushed his generated screenshot. ChatGPT recorded the personally reported results in this documentation commit at Manohar’s request. The original GitHub branch and PR creation were AI-performed; they are not claimed as independent actions by Manohar.
