@@ -1,5 +1,6 @@
 const searchInput = document.getElementById("faqSearch");
 const faqItems = document.querySelectorAll(".faq-item");
+const resultCount = document.getElementById("resultCount");
 const noResults = document.getElementById("noResults");
 const clearSearch = document.getElementById("clearSearch");
 
@@ -19,6 +20,8 @@ function filterFAQs() {
         }
     });
 
+    resultCount.textContent = `${matchCount} ${matchCount === 1 ? "question" : "questions"} shown`;
+    resultCount.hidden = matchCount === 0;
     noResults.hidden = matchCount !== 0;
 }
 
