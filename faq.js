@@ -6,17 +6,18 @@ const noResults = document.getElementById("noResults");
 const clearSearch = document.getElementById("clearSearch");
 
 function filterFAQs() {
-    const searchText = searchInput.value.trim().toLowerCase();
+    const searchText = searchInput.value;
     const selectedCategory = categoryFilter.value;
     let matchCount = 0;
 
     faqItems.forEach(function (item) {
         // textContent includes the question and the answer, even when collapsed.
-        const faqText = item.textContent.toLowerCase();
-        const matchesSearch = faqText.includes(searchText);
-        const matchesCategory = selectedCategory === "all" ||
-            item.dataset.category === selectedCategory;
-        const isMatch = matchesSearch && matchesCategory;
+        const isMatch = faqMatches(
+            item.textContent,
+            item.dataset.category,
+            searchText,
+            selectedCategory
+        );
 
         item.hidden = !isMatch;
 
@@ -25,7 +26,7 @@ function filterFAQs() {
         }
     });
 
-    resultCount.textContent = `${matchCount} ${matchCount === 1 ? "question" : "questions"} shown`;
+    resultCount.textContent = formatCount(matchCount);
     resultCount.hidden = matchCount === 0;
     noResults.hidden = matchCount !== 0;
 }
