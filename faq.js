@@ -1,6 +1,7 @@
 const searchInput = document.getElementById("faqSearch");
 const faqItems = document.querySelectorAll(".faq-item");
 const noResults = document.getElementById("noResults");
+const clearSearch = document.getElementById("clearSearch");
 
 function filterFAQs() {
     const searchText = searchInput.value.trim().toLowerCase();
@@ -23,4 +24,9 @@ function filterFAQs() {
 
 // Filter immediately as the user types or clears the field.
 searchInput.addEventListener("input", filterFAQs);
+clearSearch.addEventListener("click", function () {
+    searchInput.value = "";
+    filterFAQs();
+    searchInput.focus();
+});
 filterFAQs();

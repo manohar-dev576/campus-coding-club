@@ -69,6 +69,21 @@ h2 {
     font: inherit;
     min-height: 44px;
 }
+.faq-search button {
+    margin-top: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    background: #fff;
+    color: #1e3a8a;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+.faq-search button:hover {
+    background: #eaf0ff;
+}
 .faq-item {
     border: 1px solid #cbd5e1;
     border-radius: 8px;
@@ -105,8 +120,12 @@ h2 {
 [hidden] {
     display: none !important;
 }
-.join-section p {
+.join-section ol {
     margin: 0 0 15px;
+    padding-left: 24px;
+}
+.join-section li + li {
+    margin-top: 6px;
 }
 .home-link {
     display: inline-block;
@@ -121,7 +140,7 @@ h2 {
 .home-link:hover {
     background: #1e3a8a;
 }
-a:focus-visible, summary:focus-visible, input:focus-visible {
+a:focus-visible, summary:focus-visible, input:focus-visible, button:focus-visible {
     outline: 3px solid #2563eb;
     outline-offset: 3px;
 }
