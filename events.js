@@ -3,7 +3,32 @@ const upcomingBtn = document.getElementById("upcomingBtn");
 const events = document.querySelectorAll(".event-card");
 const emptyState = document.getElementById("emptyState");
 const eventSearch = document.getElementById("eventSearch");
-let activeFilter = "all";
+// Restore the search and filter before the first render.
+const initialParams = new URLSearchParams(window.location.search);
+let activeFilter = initialParams.get("filter") === "upcoming" ? "upcoming" : "all";
+eventSearch.value = initialParams.get("q") ?? "";
+
+function updateUrl() {
+    const url = new URL(window.location.href);
+
+    // Keep the original search text, including case, but omit blank searches.
+    if (eventSearch.value.trim()) {
+        url.searchParams.set("q", eventSearch.value);
+    } else {
+        url.searchParams.delete("q");
+    }
+
+    if (activeFilter === "upcoming") {
+        url.searchParams.set("filter", "upcoming");
+    } else {
+        url.searchParams.delete("filter");
+    }
+
+    // Replace the current history entry, rather than creating one per keystroke.
+    if (url.href !== window.location.href) {
+        window.history.replaceState(window.history.state, "", url.href);
+    }
+}
 
 function getLocalDate(date = new Date()) {
     const year = date.getFullYear();
@@ -47,6 +72,8 @@ function filterEvents(filter = activeFilter) {
 
     allBtn.setAttribute("aria-pressed", filter === "all");
     upcomingBtn.setAttribute("aria-pressed", filter === "upcoming");
+
+    updateUrl();
 }
 
 allBtn.addEventListener("click", function () {
@@ -59,5 +86,5 @@ upcomingBtn.addEventListener("click", function () {
 
 eventSearch.addEventListener("input", () => filterEvents());
 
-filterEvents("all");
+filterEvents();
 

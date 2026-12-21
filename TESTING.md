@@ -95,3 +95,62 @@ Reference date: December 21, 2026 (Asia/Kolkata), frozen in Playwright. The sour
 The search matches event titles or descriptions, ignoring case and surrounding spaces. All accepts any date, while Upcoming applies the additional condition that the event date is today or later. Therefore the keyword workshop finds the past HTML Workshop and future JavaScript Workshop under All, but only the latter under Upcoming. Clearing the keyword retains the chosen date filter.
 
 The integration source changes must remain on a temporary local branch. Only this documentation and screenshot belong in PR #6. This documentation and screenshot were submitted with ChatGPT assistance at Manohar's request. The independent local Git demonstration requested by the reviewer remains a separate review activity; check the new GitHub Actions run for the documentation commit.
+
+# Events URL state — shared links and refresh
+
+Reference date: **19 December 2026**, local time (Asia/Kolkata for browser checks).
+The browser loads the actual event cards dated 10, 22 and 28 December for the URL tests.
+Unit tests use yesterday/today/tomorrow fixtures. Neither test suite depends on today's real date.
+
+## Expected and AI-assisted scratch results
+
+These results were obtained by ChatGPT on a temporary copy of the source files fetched
+from `feature/events-search`. They are not a claim of Manohar's local verification or a
+GitHub Actions run on the final commit. The browser used the supplied `CHROMIUM_PATH`
+option with an available headless Chromium binary because the normal download was blocked.
+
+| Case | Expected result | AI-assisted actual result | Status |
+| --- | --- | --- | --- |
+| Shared link `?q=workshop&filter=upcoming` | Search populated, Upcoming pressed, only JavaScript Workshop | Matches expected | PASS |
+| Shared link `?q=PROGRAMMING` | JavaScript Workshop matches description; All selected | Matches expected | PASS |
+| Type Workshop, choose Upcoming, refresh | `q=Workshop&filter=upcoming`; same text, button and card after refresh | Matches expected | PASS |
+| Clear search; switch to All | `q` removed; Upcoming stays until All is selected; All removes filter | Matches expected | PASS |
+| Unknown, missing and explicit All filter | All selected, invalid/default filter removed, no errors | Matches expected | PASS |
+| Spaces-only search and special characters | Blank q omitted; nonblank input encoded/decoded correctly; unrelated parameters retained | Matches expected (unit tests) | PASS |
+| Multiple keystrokes and Back | History length unchanged by typing; Back returns to previous page | Matches expected | PASS |
+| 375px shared-link layout | No horizontal overflow; screenshot shows one matching event | Matches expected | PASS |
+| Regression | Existing 6 unit tests and 8 browser checks still pass | All passed | PASS |
+
+Earlier AI-assisted scratch totals: **11 unit tests passed (5 new), 13 browser checks passed (5 new)**. A subsequent AI-assisted rerun passed all 11 unit tests again; the browser rerun was blocked before launch because the Chromium executable was missing in that environment. The workflow runs both suites on the submitted commit and uploads the new screenshot.
+
+## Repeat locally and record your own evidence
+
+From the new `feature/events-url-state` branch, run:
+
+```powershell
+npm.cmd install
+npx.cmd playwright install chromium
+npm.cmd test
+npm.cmd run test:browser
+```
+
+The browser test creates `events-url-state-375px.png` immediately after opening the
+shared URL at a 375 × 812 viewport. The CI artifact contains the screenshot for the submitted commit; Manohar should also generate and inspect his own screenshot locally.
+The workflow uploads the screenshot with the existing screenshots and runs on pushes
+to the URL-state branch and PRs targeting `feature/events-search`.
+
+Update this section after running the tests yourself:
+
+- Local unit tests: PENDING — record actual passed/failed count.
+- Local Chromium checks: PENDING — record actual passed/failed count.
+- Shared-link screenshot: PENDING — confirm your generated file and inspect it.
+- Final commit CI: PENDING — verify a green run for the final commit and share its link.
+
+## How URL state works
+
+On load, `URLSearchParams` reads `q` and `filter`; the search box and active filter are set before rendering.
+Only `upcoming` is recognized as a non-default filter; any other value falls back to All.
+After every search or filter change, the URL is updated with `history.replaceState`, which does not add a history entry.
+An empty or spaces-only search removes `q`, and All removes `filter`, so shared links stay clean.
+
+AI assistance: ChatGPT prepared and tested the URL-state code, tests and CI changes in scratch, and was asked by Manohar to create the branch, commit, push, and open the PR using the GitHub connector. These are AI-performed submission steps, not Manohar's independent Git demonstration. The reviewer has requested that Manohar demonstrate the Git workflow and local verification himself; that independent demonstration remains pending.

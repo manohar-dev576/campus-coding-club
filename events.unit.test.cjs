@@ -30,7 +30,7 @@ function createElement() {
     };
 }
 
-function setup(dates) {
+function setup(dates, query = "") {
     const allBtn = createElement();
     const upcomingBtn = createElement();
     const emptyState = createElement();
@@ -62,10 +62,24 @@ function setup(dates) {
         querySelectorAll: () => cards
     };
 
-    vm.runInNewContext(script, { document, Date: FixedDate });
+    let currentUrl = new URL("https://example.test/events.html" + query);
+    const replacements = [];
+    const window = {
+        get location() { return currentUrl; },
+        history: {
+            state: null,
+            replaceState(state, title, href) {
+                currentUrl = new URL(href, currentUrl);
+                replacements.push(currentUrl.href);
+            }
+        }
+    };
+
+    vm.runInNewContext(script, { document, Date: FixedDate, window, URL, URLSearchParams });
 
     return {
         allBtn, upcomingBtn, emptyState, eventSearch, cards,
+        currentUrl: () => new URL(currentUrl.href), replacements,
         visible: () => cards.filter(card => !card.hidden),
         labels: () => cards.map(card => card.querySelector(".event-status").textContent)
     };
@@ -139,4 +153,55 @@ test("Blank Upcoming search preserves no-upcoming message on all-past dates", ()
     ui.allBtn.click();
     assert.equal(ui.visible().length, 3);
     assert.equal(ui.emptyState.hidden, true);
+});
+
+// URL-state tests use the same fixed December 19, 2026 date.
+const mixedDates = ["2026-12-18", "2026-12-19", "2026-12-20"];
+
+test("Shared URL restores search, Upcoming, and matching card", () => {
+    const ui = setup(mixedDates, "?q=workshop&filter=upcoming");
+    assert.equal(ui.eventSearch.value, "workshop");
+    assert.equal(ui.upcomingBtn.getAttribute("aria-pressed"), "true");
+    assert.deepEqual(ui.visible().map(card => card.dataset.date), ["2026-12-19"]);
+    assert.equal(ui.replacements.length, 0);
+});
+
+test("URL search matches descriptions without changing case in the input", () => {
+    const ui = setup(mixedDates, "?q=PROGRAMMING");
+    assert.equal(ui.eventSearch.value, "PROGRAMMING");
+    assert.deepEqual(ui.visible().map(card => card.dataset.date), ["2026-12-19"]);
+    assert.equal(ui.allBtn.getAttribute("aria-pressed"), "true");
+});
+
+test("Typing and selecting filters update URL; clearing trims blank parameters", () => {
+    const ui = setup(mixedDates);
+    ui.eventSearch.input("  WoRkShOp  ");
+    assert.equal(ui.currentUrl().searchParams.get("q"), "  WoRkShOp  ");
+    ui.upcomingBtn.click();
+    assert.equal(ui.currentUrl().searchParams.get("filter"), "upcoming");
+    ui.eventSearch.input("   ");
+    assert.equal(ui.currentUrl().searchParams.has("q"), false);
+    assert.equal(ui.currentUrl().searchParams.get("filter"), "upcoming");
+    assert.equal(ui.visible().length, 2);
+    ui.allBtn.click();
+    assert.equal(ui.currentUrl().search, "");
+    assert.equal(ui.replacements.length, 4);
+});
+
+test("Missing, unknown and explicit All filters use clean All state", () => {
+    for (const query of ["", "?filter=xyz", "?filter=all", "?q=&filter=xyz"]) {
+        const ui = setup(mixedDates, query);
+        assert.equal(ui.allBtn.getAttribute("aria-pressed"), "true");
+        assert.equal(ui.visible().length, 3);
+        assert.equal(ui.currentUrl().search, "");
+    }
+});
+
+test("Special characters are encoded and unrelated URL parameters are preserved", () => {
+    const ui = setup(mixedDates, "?source=shared");
+    ui.eventSearch.input("C++ & JS");
+    assert.equal(ui.currentUrl().searchParams.get("q"), "C++ & JS");
+    assert.equal(ui.currentUrl().searchParams.get("source"), "shared");
+    const restored = setup(mixedDates, ui.currentUrl().search);
+    assert.equal(restored.eventSearch.value, "C++ & JS");
 });

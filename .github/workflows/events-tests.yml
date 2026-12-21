@@ -2,9 +2,9 @@ name: Events filter checks
 
 on:
   push:
-    branches: [homework/events-page, feature/events-search]
+    branches: [homework/events-page, feature/events-search, feature/events-url-state]
   pull_request:
-    branches: [homework/events-page, main]
+    branches: [homework/events-page, main, feature/events-search]
 
 permissions:
   contents: read
@@ -28,4 +28,5 @@ jobs:
           path: |
             events-empty-state.png
             events-search-375px.png
+            events-url-state-375px.png
           if-no-files-found: error
