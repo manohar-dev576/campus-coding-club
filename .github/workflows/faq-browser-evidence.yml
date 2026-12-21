@@ -1,0 +1,34 @@
+name: FAQ browser evidence
+
+on:
+  push:
+    branches:
+      - feature/faq-tests
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  faq-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify FAQ in Chromium
+        run: python tests/faq-browser-check.py
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: faq-browser-evidence
+          path: faq-evidence/
+          if-no-files-found: warn
+          retention-days: 14
