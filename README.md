@@ -10,3 +10,4 @@ category mismatches, combined keyword/category filtering, no matches,
 the All category, zero count, question-only matching, uppercase keyword
 with a selected category, and matching text with a wrong category.
 The expected result is `12 / 12 passed`.
+Tested by Enoch on 22 December
