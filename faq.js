@@ -8,6 +8,7 @@ const clearSearch = document.getElementById("clearSearch");
 function filterFAQs() {
     const searchText = searchInput.value;
     const selectedCategory = categoryFilter.value;
+    const categoryLabel = categoryFilter.options[categoryFilter.selectedIndex].text;
     let matchCount = 0;
 
     faqItems.forEach(function (item) {
@@ -28,7 +29,7 @@ function filterFAQs() {
 
     resultCount.textContent = formatCount(matchCount);
     resultCount.hidden = matchCount === 0;
-    noResults.textContent = formatNoResults(searchInput.value);
+    noResults.textContent = formatNoResults(searchText, categoryLabel);
     noResults.hidden = matchCount !== 0;
 }
 

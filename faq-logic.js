@@ -11,9 +11,11 @@ function faqMatches(faqText, itemCategory, searchText, selectedCategory) {
     return matchesText && matchesCategory;
 }
 
-function formatNoResults(searchText) {
+function formatNoResults(searchText, categoryLabel = "All") {
     const trimmed = searchText.trim();
-    return trimmed
+    const message = trimmed
         ? `No matching questions for "${trimmed}"`
         : "No matching questions";
+
+    return categoryLabel === "All" ? message : `${message} in ${categoryLabel}`;
 }
