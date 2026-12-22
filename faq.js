@@ -28,6 +28,7 @@ function filterFAQs() {
 
     resultCount.textContent = formatCount(matchCount);
     resultCount.hidden = matchCount === 0;
+    noResults.textContent = formatNoResults(searchInput.value);
     noResults.hidden = matchCount !== 0;
 }
 

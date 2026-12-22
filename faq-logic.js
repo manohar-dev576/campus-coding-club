@@ -10,3 +10,10 @@ function faqMatches(faqText, itemCategory, searchText, selectedCategory) {
 
     return matchesText && matchesCategory;
 }
+
+function formatNoResults(searchText) {
+    const trimmed = searchText.trim();
+    return trimmed
+        ? `No matching questions for "${trimmed}"`
+        : "No matching questions";
+}

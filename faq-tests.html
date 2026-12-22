@@ -87,6 +87,18 @@
         check("Right keyword, wrong category",
             () => faqMatches(creativeText, "activities", "creative", "membership"), false);
 
+        check("Trimmed no-results message",
+            () => formatNoResults("  xyz123  "),
+            'No matching questions for "xyz123"');
+
+        check("Spaces-only no-results message",
+            () => formatNoResults("   "),
+            "No matching questions");
+
+        check("Preserve capital letters",
+            () => formatNoResults("ABC"),
+            'No matching questions for "ABC"');
+
         total.textContent = passed + " / " + count + " passed";
         total.className = passed === count ? "pass" : "fail";
     </script>
