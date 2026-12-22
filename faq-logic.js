@@ -19,3 +19,7 @@ function formatNoResults(searchText, categoryLabel = "All") {
 
     return categoryLabel === "All" ? message : `${message} in ${categoryLabel}`;
 }
+
+function isValidCategory(value) {
+    return value === "all" || value === "activities" || value === "membership";
+}

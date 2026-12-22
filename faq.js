@@ -41,7 +41,10 @@ function resetSearch() {
 
 // Search and category changes use the same combined filter.
 searchInput.addEventListener("input", filterFAQs);
-categoryFilter.addEventListener("change", filterFAQs);
+categoryFilter.addEventListener("change", function () {
+    localStorage.setItem("faqCategory", categoryFilter.value);
+    filterFAQs();
+});
 
 // Both clearing actions reuse the same reset function and keep the category.
 clearSearch.addEventListener("click", resetSearch);
@@ -51,4 +54,8 @@ searchInput.addEventListener("keydown", function (event) {
         resetSearch();
     }
 });
+
+// Restore only a valid saved category; the search field starts empty.
+const savedCategory = localStorage.getItem("faqCategory");
+categoryFilter.value = isValidCategory(savedCategory) ? savedCategory : "all";
 filterFAQs();

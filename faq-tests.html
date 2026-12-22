@@ -111,6 +111,10 @@
             () => formatNoResults("xyz", "All"),
             'No matching questions for "xyz"');
 
+        check("Valid membership category", () => isValidCategory("membership"), true);
+        check("Invalid sports category", () => isValidCategory("sports"), false);
+        check("Empty category", () => isValidCategory(""), false);
+
         total.textContent = passed + " / " + count + " passed";
         total.className = passed === count ? "pass" : "fail";
     </script>
