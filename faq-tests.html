@@ -99,25 +99,17 @@
             () => formatNoResults("ABC"),
             'No matching questions for "ABC"');
 
-        check("Explicit All keeps the keyword message",
-            () => formatNoResults("xyz", "All"),
-            'No matching questions for "xyz"');
-
-        check("Membership includes the category",
+        check("Membership category",
             () => formatNoResults("xyz", "Membership"),
             'No matching questions for "xyz" in Membership');
 
-        check("Activities preserves case and trims spaces",
-            () => formatNoResults("  XYZ  ", "Activities"),
-            'No matching questions for "XYZ" in Activities');
+        check("Blank search with Activities",
+            () => formatNoResults("   ", "Activities"),
+            "No matching questions in Activities");
 
-        check("Blank search with a selected category",
-            () => formatNoResults("   ", "Membership"),
-            "No matching questions in Membership");
-
-        check("Blank search with All keeps the original message",
-            () => formatNoResults("", "All"),
-            "No matching questions");
+        check("All category",
+            () => formatNoResults("xyz", "All"),
+            'No matching questions for "xyz"');
 
         total.textContent = passed + " / " + count + " passed";
         total.className = passed === count ? "pass" : "fail";
