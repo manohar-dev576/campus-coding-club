@@ -115,6 +115,14 @@
         check("Invalid sports category", () => isValidCategory("sports"), false);
         check("Empty category", () => isValidCategory(""), false);
 
+        check("Trimmed keyword with Activities",
+            () => formatNoResults("  XYZ  ", "Activities"),
+            'No matching questions for "XYZ" in Activities');
+
+        check("Empty keyword with All",
+            () => formatNoResults("", "All"),
+            "No matching questions");
+
         total.textContent = passed + " / " + count + " passed";
         total.className = passed === count ? "pass" : "fail";
     </script>
