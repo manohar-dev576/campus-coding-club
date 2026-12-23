@@ -5,6 +5,36 @@ const resultCount = document.getElementById("resultCount");
 const noResults = document.getElementById("noResults");
 const clearSearch = document.getElementById("clearSearch");
 
+const toggleAll = document.getElementById("toggleAll");
+
+function getVisibleFAQs() {
+    return Array.from(faqItems).filter(item => !item.hidden);
+}
+
+function updateToggleAll() {
+    const visible = getVisibleFAQs();
+    const openCount = visible.filter(item => item.open).length;
+
+    toggleAll.textContent =
+        formatToggleLabel(openCount, visible.length);
+
+    toggleAll.disabled = visible.length === 0;
+}
+
+toggleAll.addEventListener("click", function () {
+    const shouldOpen = toggleAll.textContent === "Expand all";
+
+    getVisibleFAQs().forEach(item => {
+        item.open = shouldOpen;
+    });
+
+    updateToggleAll();
+});
+
+faqItems.forEach(item => {
+    item.addEventListener("toggle", updateToggleAll);
+});
+
 function filterFAQs() {
     const searchText = searchInput.value;
     const selectedCategory = categoryFilter.value;
@@ -31,6 +61,7 @@ function filterFAQs() {
     resultCount.hidden = matchCount === 0;
     noResults.textContent = formatNoResults(searchText, categoryLabel);
     noResults.hidden = matchCount !== 0;
+    updateToggleAll();
 }
 
 function resetSearch() {

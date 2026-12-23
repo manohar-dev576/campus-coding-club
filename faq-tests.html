@@ -123,6 +123,18 @@
             () => formatNoResults("", "All"),
             "No matching questions");
 
+        check("All visible FAQs open",
+            () => formatToggleLabel(3, 3), "Collapse all");
+
+        check("Some visible FAQs open",
+            () => formatToggleLabel(1, 3), "Expand all");
+
+        check("No visible FAQs open",
+            () => formatToggleLabel(0, 3), "Expand all");
+
+        check("Zero visible FAQs",
+            () => formatToggleLabel(0, 0), "Expand all");
+
         total.textContent = passed + " / " + count + " passed";
         total.className = passed === count ? "pass" : "fail";
     </script>

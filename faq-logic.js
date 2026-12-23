@@ -23,3 +23,9 @@ function formatNoResults(searchText, categoryLabel = "All") {
 function isValidCategory(value) {
     return value === "all" || value === "activities" || value === "membership";
 }
+
+function formatToggleLabel(openCount, visibleCount) {
+    return visibleCount > 0 && openCount === visibleCount
+        ? "Collapse all"
+        : "Expand all";
+}
