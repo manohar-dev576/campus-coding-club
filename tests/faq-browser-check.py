@@ -34,8 +34,15 @@ with sync_playwright() as p:
     print("Corrected: 27 / 27 passed")
     page = browser.new_page(viewport={"width": 375, "height": 812}, device_scale_factor=1)
     errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("pageerror", lambda error: errors.append(f"JavaScript: {error}"))
+    page.on("console", lambda message: errors.append(f"Console: {message.text}") if message.type == "error" else None)
     page.goto((root/"faq.html").as_uri())
+    page.reload()
+    page.wait_for_load_state("load")
+    assert page.evaluate("innerWidth === 375"), "Unexpected viewport width"
+    assert not errors, errors
+    page.screenshot(path=out/"faq-setup-AI-375px.png", full_page=True)
+    print("375px setup: page loaded and refreshed; 0 Console errors and uncaught JavaScript exceptions.")
     search=page.locator("#faqSearch")
     clear=page.locator("#clearSearch")
     category=page.locator("#categoryFilter")
@@ -114,6 +121,7 @@ with sync_playwright() as p:
     page.screenshot(path=out/"faq-category-fallback-AI.png", full_page=True)
     print("Category persistence: Activities restored, search cleared, invalid sports value falls back to All.")
     assert not errors, errors
+    print("Full FAQ browser run: 0 Console errors and uncaught JavaScript exceptions.")
     print("375px regression: search, count, category, Clear Search, Escape, keyboard focus/order, expandable FAQ, no-results state, joining steps, no overflow and no JS errors verified.")
     browser.close()
 
