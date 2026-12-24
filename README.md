@@ -15,7 +15,7 @@ Previous 12 checks tested by Enoch on 22 December.
 
 ## Category persistence testing
 - Select Activities in `faq.html` and refresh; Activities should remain selected and show 2 questions.
-- In DevTools (F12) > Application > Local Storage, set `faqCategory` to `sports` and refresh; All should be selected with 3 questions and no errors.
+- In DevTools (F12) > Application > Local Storage, set `faqCategory` to `sports` and refresh; All should be selected with 4 questions and no errors.
 - Type a search keyword and refresh; the category should persist, but the search should be empty.
 - Open `faq-tests.html` and confirm `27 / 27 passed`.
 
