@@ -180,3 +180,28 @@ footer {
         padding-bottom: 12px;
     }
 }
+
+.faq-category {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.faq-category label {
+    flex-basis: 100%;
+}
+
+.faq-category select {
+    flex: 1;
+    min-width: 0;
+}
+
+#toggleAll {
+    margin-top: 0;
+}
+
+#toggleAll:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
