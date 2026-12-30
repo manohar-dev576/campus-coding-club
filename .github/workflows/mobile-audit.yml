@@ -1,0 +1,30 @@
+name: Club mobile Lighthouse
+on:
+  push:
+    branches: [qa/mobile-5f26525]
+    paths: ['.github/workflows/mobile-audit.yml']
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          npm install --prefix /tmp/lh lighthouse@13
+          mkdir /tmp/reports
+          for page in index faq team; do
+            /tmp/lh/node_modules/.bin/lighthouse http://127.0.0.1:8123/$page.html --quiet --form-factor=mobile --only-categories=accessibility,best-practices,seo --chrome-flags="--headless" --output=json --output-path=/tmp/reports/$page.json
+            node -e 'const r=require(process.argv[1]);console.log("RESULT",r.finalUrl,r.lighthouseVersion,r.runtimeError);for(const c of Object.values(r.categories)){console.log(c.id,c.score); for(const ref of c.auditRefs){const a=r.audits[ref.id];if(a.score!==null && a.score<1 || a.errorMessage) console.log(a.id,a.title,JSON.stringify(a.details?.items)?.slice(0,2400),a.errorMessage)}}' /tmp/reports/$page.json
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-reports
+          path: /tmp/reports
