@@ -96,3 +96,28 @@ This update supersedes the earlier open/not-fixed statuses above. Both CSS fixes
 - **Bug 02:** original fix `a6b6b56` remains verified by navigation tests.
 
 Regression test commit: `d4e1b66`. [Successful GitHub Actions run #34](https://github.com/manohar-dev576/campus-coding-club/actions/runs/52581006422) includes real Chromium screenshot artifact `faq-browser-evidence` with `bug-03-fixed-375px.png`, `bug-03-fixed-1366px.png`, `bug-04-fixed-375px.png`, and `bug-04-fixed-1366px.png`. Evidence available until 12 January 2027. These are automated browser retests, not personal Windows manual screenshots.
+
+## Mobile audit — 30 December 2026
+
+[Scores and evidence](LIGHTHOUSE.md) · Chrome mobile emulation · `5f26525`. Bugs 05 and 07 cover separate pages flagged by the same SEO check. All three reports remain open.
+
+### Bug 05 - Home has no description for search previews
+
+- **Status:** Open · **Severity:** Low
+- **Steps:** Run mobile Lighthouse SEO on `index.html`. Open the meta description finding and inspect the page head.
+- **Expected:** The page provides a short introduction to the club and its activities.
+- **Actual:** The page title names the club, but there is no meta description. A search preview may miss the workshops and projects a student is looking for.
+
+### Bug 06 - The browser cannot load the club icon on any page
+
+- **Status:** Open · **Severity:** Low
+- **Steps:** Serve the site over HTTP. Run mobile Lighthouse Best Practices on `index.html`, `faq.html` and `team.html`. Expand the console errors finding on each report.
+- **Expected:** The icon request succeeds without a console error.
+- **Actual:** All three reports show HTTP 404 for `/favicon.ico`. The pages open, but Chrome cannot use that icon to identify the club tab.
+
+### Bug 07 - FAQ and Team have no page-specific search descriptions
+
+- **Status:** Open · **Severity:** Low
+- **Steps:** Run mobile Lighthouse SEO separately on `faq.html` and `team.html`. Compare the meta description finding with each page head.
+- **Expected:** FAQ describes the membership and activity answers. Team describes the member profiles and roles.
+- **Actual:** Both pages omit the description. Search engines must choose their own text, which may leave out the distinction between getting answers and finding the people behind the club.
