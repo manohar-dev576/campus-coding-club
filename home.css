@@ -1,0 +1,63 @@
+/* Responsive Home page, matching the club's FAQ and Team pages. */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.55;
+}
+header {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 28px 16px;
+}
+header h1 {
+    font-size: clamp(1.7rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    margin: 0 0 8px;
+}
+header p { margin: 0; color: #dbeafe; }
+main {
+    width: 100%;
+    max-width: 792px;
+    margin: 24px auto;
+    padding: 0 16px;
+    flex: 1;
+}
+section {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px #0000000a;
+}
+h2 { margin: 0 0 12px; color: #1e3a8a; font-size: 1.35rem; }
+section p { margin: 0; }
+ul { padding-left: 24px; margin: 0; }
+li + li { margin-top: 6px; }
+.button {
+    display: inline-block;
+    min-height: 44px;
+    padding: 10px 20px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+.button:hover { background: #1e3a8a; }
+.button:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+footer { text-align: center; padding: 4px 16px 24px; color: #475569; font-size: .9rem; }
+footer p { margin: 0; }
+@media (max-width: 480px) {
+    header { padding: 20px 16px; }
+    main { margin: 12px auto; padding: 0 12px; }
+    section { padding: 16px; margin-bottom: 12px; }
+    footer { padding-bottom: 12px; }
+}

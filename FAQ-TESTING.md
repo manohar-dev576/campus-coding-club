@@ -72,3 +72,45 @@ Tests were completed in a local working copy before the GitHub submission.
 2. Set the viewport to 375 × 812 pixels in responsive mode. Type JavaScript: only “What can I learn?” should appear, and it should remain expandable.
 3. Search JAVASCRIPT: the same result remains. Search activities: only the first FAQ appears.
 4. Type xyz123: the message appears and How to Join stays visible. Clear the input: all three FAQs return.
+
+---
+
+## Keyboard tests 9–10 — Code-level verification (28 December 2026)
+
+Branch: `feature/faq-tests`
+
+Verified the current four-question FAQ source:
+
+- `faq.js` blob `63f1b5bce83143638428aceb55d0574dd6727344`
+- `faq.html` blob `ac9176bf582d32cd80ec27c89e488a782010b21a`
+- `faq.css` blob `468b67f0e6cf21a8904900c030584ba150ca4e4e`
+- `faq-logic.js` blob `df9de5f47f8d2e827ddeb11995a3ff96a06c48cd`
+
+Method: AI-assisted Node.js VM checks using mock DOM elements with the actual JavaScript, and inspection of the actual HTML and CSS. This is code-level verification, not interactive browser or human keyboard testing.
+
+**12/12 code-level checks passed.**
+
+| Check | Result |
+|---|---|
+| Initial display has four questions | PASS |
+| Search for `learn` returns one question | PASS |
+| Escape clears the search and prevents its default action | PASS |
+| Clearing restores all four questions with All selected | PASS |
+| Reset returns focus to the search field (mock focus) | PASS |
+| A subsequent input is processed after Escape | PASS |
+| Focusable elements are in the expected source order | PASS |
+| CSS defines a visible focus outline | PASS |
+| Expand all opens all four and updates its label | PASS |
+| Collapse all closes all four and restores its label | PASS |
+| Toggle handler does not move focus (mock focus) | PASS |
+| Escape preserves the Membership category and restores its two results | PASS |
+
+### Remaining manual verification
+
+| Test | Expected result | Actual browser result |
+|---|---|---|
+| 9: Refresh FAQ, Tab to search, type `learn`, press Escape, then type `a` without re-focusing | Search clears and the next letter appears in the same field | Pending — browser keyboard test not observed |
+| 10: Refresh, use Tab to navigate the controls, activate Expand all and then Collapse all with Enter | Visible focus outline; all questions expand and collapse; button label updates | Pending — browser keyboard test not observed |
+| Keyboard focus evidence | Screenshot of the actual focused Expand all button | Pending — not captured |
+
+The expected DOM order on this version includes the club link, Search FAQs, Clear Search, Category, Expand all, four FAQ summaries and Back to Home. Confirm the exact Test 10 procedure against the trainer's original instructions. The available browser could not access the local FAQ page, so no manual results or screenshot are claimed. No source changes were necessary based on these code checks.
