@@ -99,11 +99,11 @@ Regression test commit: `d4e1b66`. [Successful GitHub Actions run #34](https://g
 
 ## Mobile audit — 30 December 2026
 
-[Scores and evidence](LIGHTHOUSE.md) · Chrome mobile emulation · `5f26525`. Bugs 05 and 07 cover separate pages flagged by the same SEO check. All three reports remain open.
+[Scores and evidence](LIGHTHOUSE.md) · Chrome mobile emulation · `5f26525`. Bugs 05 and 07 cover separate pages flagged by the same SEO check. Commit 1622e24 adds the fixes. Enoch still needs to retest them in Chrome.
 
 ### Bug 05 - Home has no description for search previews
 
-- **Status:** Open · **Severity:** Low
+- **Status:** Fixed in commit 1622e24, awaiting Chrome retest · **Severity:** Low
 - **Steps:** Run mobile Lighthouse SEO on `index.html`. Open the meta description finding and inspect the page head.
 - **Expected:** The page provides a short introduction to the club and its activities.
 - **Actual:** The page title names the club, but there is no meta description. A search preview may miss the workshops and projects a student is looking for.
@@ -111,7 +111,7 @@ Regression test commit: `d4e1b66`. [Successful GitHub Actions run #34](https://g
 
 ### Bug 06 - The browser cannot load the club icon on any page
 
-- **Status:** Open · **Severity:** Low
+- **Status:** Fixed in commit 1622e24, awaiting Chrome retest · **Severity:** Low
 - **Steps:** Serve the site over HTTP. Run mobile Lighthouse Best Practices on `index.html`, `faq.html` and `team.html`. Expand the console errors finding on each report.
 - **Expected:** The icon request succeeds without a console error.
 - **Actual:** All three reports show HTTP 404 for `/favicon.ico`. The pages open, but Chrome cannot use that icon to identify the club tab.
@@ -119,7 +119,7 @@ Regression test commit: `d4e1b66`. [Successful GitHub Actions run #34](https://g
 
 ### Bug 07 - FAQ and Team have no page-specific search descriptions
 
-- **Status:** Open · **Severity:** Low
+- **Status:** Fixed in commit 1622e24, awaiting Chrome retest · **Severity:** Low
 - **Steps:** Run mobile Lighthouse SEO separately on `faq.html` and `team.html`. Compare the meta description finding with each page head.
 - **Expected:** FAQ describes the membership and activity answers. Team describes the member profiles and roles.
 - **Actual:** Both pages omit the description. Search engines must choose their own text, which may leave out the distinction between getting answers and finding the people behind the club.
